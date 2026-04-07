@@ -1,0 +1,11 @@
+MAXN:   200000
+MAXQ:   500000
+
+subtask:
+  - {}
+  - {}                          # examples
+  - {}                          # draw
+  - {MAXN: 100, MAXQ: 200}      # cubic
+  - {MAXN: 7500, MAXQ: 15000}   # quadratic
+  - {MAXN: 7500}                # quadratic_fast_queries
+  - {}                          # no_limits

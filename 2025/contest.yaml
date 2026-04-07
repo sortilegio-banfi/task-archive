@@ -1,0 +1,18 @@
+name: sortilegio2025
+description: Selezione SORT(ilegio) 2025
+timezone: 'Europe/Rome'
+location: Vimercate
+date: 15 ottobre 2025
+logo: sortilegio.png
+
+token_mode: disabled
+allow_user_tests: false
+languages:
+- 'C++20 / g++'
+- 'Python 3 / CPython'
+
+tasks:
+- pasti
+- torneo
+- ribalta
+- tempesta

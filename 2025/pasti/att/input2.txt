@@ -1,0 +1,1 @@
+../statement/pasti.input2.txt

@@ -1,0 +1,8 @@
+MAXN:   200000
+
+subtask:
+  - {}
+  - {}                          # examples
+  - {}                          # same_side
+  - {MAXN: 3000}                # quadratic
+  - {}                          # no_limits

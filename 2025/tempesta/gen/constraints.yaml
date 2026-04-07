@@ -1,0 +1,10 @@
+MAXN:   200000
+
+subtask:
+  - {}
+  - {}                          # examples
+  - {}                          # adjacent
+  - {}                          # line
+  - {}                          # nearly_line
+  - {MAXN: 3000}                # quadratic
+  - {}                          # no_limits

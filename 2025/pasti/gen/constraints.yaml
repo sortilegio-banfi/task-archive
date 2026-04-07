@@ -1,0 +1,10 @@
+MAXN:   10000
+MAXV:   10000
+MAXSUM: 10000
+
+subtask:
+  - {}
+  - {}                          # examples
+  - {}                          # same_weight
+  - {MAXN: 20}                  # exponential
+  - {}                          # no_limits
