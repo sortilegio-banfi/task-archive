@@ -1,0 +1,9 @@
+.*
+!.gitignore
+
+# Ignore Generable Files
+
+*.pdf
+input/
+output/
+task.yaml
