@@ -1,0 +1,17 @@
+name: sortilegio-2026
+description: Selezione SORT(ilegio) 2026
+timezone: 'Europe/Rome'
+location: L.S. Antonio Banfi, Vimercate
+date: 7 ottobre 2026
+logo: sortilegio.png
+
+token_mode: disabled
+allow_user_tests: false
+languages:
+- 'C++20 / g++'
+
+tasks:
+- cms
+- disastro
+- tolet
+- strade

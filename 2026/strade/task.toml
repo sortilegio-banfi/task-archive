@@ -1,0 +1,9 @@
+primary_language = "it"
+title = "Strade sospette"
+
+time_limit = 3.0
+memory_limit = 256
+
+user_io = "std_io"
+score_precision = 0
+feedback_level = "full"

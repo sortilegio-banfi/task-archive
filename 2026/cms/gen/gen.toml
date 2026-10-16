@@ -1,0 +1,96 @@
+MAXN = 100000
+MAXM = 100000
+MAXNM = 100000
+MAXQ = 250000
+
+FLAG = "none"
+
+generator = "generator"
+
+samples = { num = 2, pattern = "samples/cms.input$#.txt" }
+
+[group.sample-0]
+copy = ["samples/cms.input0.txt"]
+
+[group.sample-1]
+copy = ["samples/cms.input1.txt"]
+
+[subtask.samples]
+include = ["samples"]
+
+score = 0
+always_show_testcases = true
+
+[subtask.first_try]
+include = ["sample-1"]
+
+score = 9
+
+FLAG = "first_try"
+
+testcases = [
+    "$MAXN 1 $MAXQ 0 0 7 $FLAG $#",
+    "1 $MAXM $MAXQ 0 0 0 $FLAG $#",
+    "314 314 $MAXQ 0 0 7 $FLAG $#",
+]
+
+[subtask.non_decreasing]
+include = ["sample-0", "sample-1", "first_try"]
+
+score = 12
+
+FLAG = "non_decreasing"
+
+testcases = [
+    "$MAXN 1 $MAXQ 0 0 7 $FLAG $#",
+    "$MAXN 1 $MAXQ 0 3 7 $FLAG $#",
+    "1 $MAXM $MAXQ 0 0 0 $FLAG $#",
+    "1 $MAXM $MAXQ 0 3 0 $FLAG $#",
+    "314 314 $MAXQ 0 0 7 $FLAG $#",
+    "314 314 $MAXQ 0 3 7 $FLAG $#",
+]
+
+[subtask.small]
+include = ["sample-0", "sample-1"]
+
+score = 19
+
+MAXN = 10
+MAXM = 10
+MAXNM = 10
+MAXQ = 20
+
+testcases = [
+    "$MAXN 1 $MAXQ 0 0 2 $FLAG $#",
+    "$MAXN 1 $MAXQ 1 3 2 $FLAG $#",
+    "1 $MAXM $MAXQ 0 0 0 $FLAG $#",
+    "1 $MAXM $MAXQ 1 3 0 $FLAG $#",
+    "3     3 $MAXQ 0 0 1 $FLAG $#",
+    "3     3 $MAXQ 1 3 1 $FLAG $#",
+]
+
+[subtask.quadratic]
+include = ["sample-0", "sample-1", "small"]
+
+score = 23
+
+MAXN = 1000
+
+testcases = [
+    "$MAXN 1 $MAXQ 0 0 7 $FLAG $#",
+    "$MAXN 1 $MAXQ 1 3 7 $FLAG $#",
+    "1 $MAXM $MAXQ 0 0 0 $FLAG $#",
+    "1 $MAXM $MAXQ 1 3 0 $FLAG $#",
+    "314 314 $MAXQ 0 0 7 $FLAG $#",
+    "314 314 $MAXQ 1 3 7 $FLAG $#",
+]
+
+[subtask.no_limits]
+include = ["*"]
+
+score = 37
+
+testcases = [
+    "$MAXN 1 $MAXQ 0 0 7 $FLAG $#",
+    "$MAXN 1 $MAXQ 1 3 7 $FLAG $#",
+]

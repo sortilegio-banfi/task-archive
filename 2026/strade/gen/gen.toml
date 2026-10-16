@@ -1,0 +1,150 @@
+MAXN = 500000
+MAXM = 500000
+MAXK = 1000000000
+
+generator = "generator"
+
+samples = { num = 3, pattern = "samples/strade.input$#.txt" }
+
+[group.sample-0]
+copy = ["samples/strade.input0.txt"]
+
+[group.sample-1]
+copy = ["samples/strade.input1.txt"]
+
+[group.sample-2]
+copy = ["samples/strade.input2.txt"]
+
+[subtask.samples]
+include = ["samples"]
+
+score = 0
+always_show_testcases = true
+
+[subtask.small_k]
+include = ["sample-1"]
+
+score = 15
+
+MAXN = 20000
+MAXM = 20000
+MAXK = 1
+
+testcases = [
+    # kill disconnected
+    {args = "$MAXN $MAXM NONE    0   0 NONE $MAXK 1 $#", repeat = 2},
+
+    # kinda random
+    {args = "19500 $MAXM TREE -100 100   NO $MAXK 1 $#", repeat = 1},
+    {args = "19500 $MAXM TREE -100  -1  YES $MAXK 1 $#", repeat = 1},
+    {args = "19500 $MAXM TREE -100   0  YES $MAXK 1 $#", repeat = 1},
+
+    {args = "17500 $MAXM TREE -100 100   NO $MAXK 1 $#", repeat = 1},
+    {args = "17500 $MAXM TREE -100  -1  YES $MAXK 1 $#", repeat = 1},
+
+    # kill weird WA
+    {args = "17500 $MAXM TREE -100   0  YES $MAXK 1 $#", repeat = 2},
+    {args = "17500 $MAXM TREE -100   1  YES $MAXK 1 $#", repeat = 2},
+]
+
+[subtask.tiny_limits]
+include = ["sample-0", "sample-1", "sample-2"]
+
+score = 13
+
+MAXN = 10
+MAXM = 10
+MAXK = 10
+
+testcases = [
+    # kill disconnected
+    {args = "$MAXN $MAXM NONE 0 0  NONE $MAXK 3 $#", repeat = 2},
+
+    # big K
+    {args = "$MAXN $MAXM TREE 3 0   YES $MAXK 3 $#", repeat = 1},
+    {args = "$MAXN $MAXM TREE 3 1 MAYBE $MAXK 3 $#", repeat = 2},
+    {args = "$MAXN $MAXM TREE 3 1    NO $MAXK 3 $#", repeat = 1},
+
+    # kinda random
+    {args = "    8 $MAXM TREE 3 3 MAYBE $MAXK 3 $#", repeat = 2},
+    {args = "    5 $MAXM TREE 3 3 MAYBE $MAXK 3 $#", repeat = 2},
+]
+
+[subtask.small_limits]
+include = ["sample-0", "sample-1", "sample-2", "tiny_limits"]
+
+score = 26
+
+MAXN = 5000
+MAXM = 5000
+MAXK = 25000
+
+testcases = [
+    # kill disconnected
+    {args = "$MAXN $MAXM NONE    0  0  NONE $MAXK 2500 $#", repeat = 2},
+
+    # kill big K (MLE)
+    {args = "$MAXN $MAXM TREE 8000 10   YES $MAXK 2500 $#", repeat = 1},
+    {args = "$MAXN $MAXM TREE 8000 10 MAYBE $MAXK  250 $#", repeat = 2},
+    {args = "$MAXN $MAXM TREE 8000 10    NO $MAXK   50 $#", repeat = 1},
+
+    # kinda random
+    {args = " 4950 $MAXM TREE   20  3 MAYBE $MAXK 2500 $#", repeat = 2},
+    {args = " 4500 $MAXM TREE   20  3 MAYBE $MAXK 2500 $#", repeat = 2},
+]
+
+[subtask.medium_limits]
+include = [
+    "sample-0", "sample-1", "sample-2",
+    "small_k", "tiny_limits", "small_limits"
+]
+
+score = 27
+
+MAXN = 20000
+MAXM = 20000
+MAXK = 67000
+
+testcases = [
+    # kill disconnected
+    {args = "$MAXN $MAXM NONE     0  0  NONE $MAXK 2500 $#", repeat = 2},
+
+    # kill big K (MLE)
+    {args = "$MAXN $MAXM TREE 30000 10   YES $MAXK 2500 $#", repeat = 1},
+    {args = "$MAXN $MAXM TREE 30000 10 MAYBE $MAXK  250 $#", repeat = 2},
+    {args = "$MAXN $MAXM TREE 30000 10    NO $MAXK   50 $#", repeat = 1},
+
+    # kinda random
+    {args = "19500 $MAXM TREE   200  3 MAYBE $MAXK 2500 $#", repeat = 2},
+    {args = "17500 $MAXM TREE   200  3 MAYBE $MAXK 2500 $#", repeat = 2},
+]
+
+[subtask.line]
+include = []
+
+score = 12
+
+testcases = [
+    {args = "$MAXN $MAXM LINE 0 10   YES $MAXK 7500 $#", repeat = 2},
+    {args = "$MAXN $MAXM LINE 0 10 MAYBE $MAXK 7500 $#", repeat = 2},
+    {args = "$MAXN $MAXM LINE 0 10    NO $MAXK 7500 $#", repeat = 2},
+]
+
+[subtask.no_limits]
+include = ["*"]
+
+score = 7
+
+testcases = [
+    # kill disconnected
+    {args = " $MAXN $MAXM NONE      0  0  NONE $MAXK 7500 $#", repeat = 2},
+
+    # kill big K (MLE)
+    {args = " $MAXN $MAXM TREE 750000 10   YES $MAXK 7500 $#", repeat = 1},
+    {args = " $MAXN $MAXM TREE 750000 10 MAYBE $MAXK 1000 $#", repeat = 2},
+    {args = " $MAXN $MAXM TREE 750000 10    NO $MAXK 5000 $#", repeat = 1},
+
+    # kinda random
+    {args = "499500 $MAXM TREE 100000 50 MAYBE $MAXK 2500 $#", repeat = 2},
+    {args = "400000 $MAXM TREE 100000 50 MAYBE $MAXK 2500 $#", repeat = 2},
+]

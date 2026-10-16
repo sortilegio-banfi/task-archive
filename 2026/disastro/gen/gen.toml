@@ -1,0 +1,97 @@
+MAXN = 100000
+MAXA = 10000
+
+generator = "generator"
+
+samples = { num = 2, pattern = "samples/disastro.input$#.txt" }
+
+[group.sample-0]
+copy = ["samples/disastro.input0.txt"]
+
+[group.sample-1]
+copy = ["samples/disastro.input1.txt"]
+
+[subtask.samples]
+include = ["samples"]
+
+score = 0
+always_show_testcases = true
+
+[subtask.non_increasing]
+include = ["sample-1"]
+
+score = 11
+
+MAXN = 1000
+
+testcases = [
+    "$MAXN    1     0 0 non_increasing $#",
+    "$MAXN    1 $MAXA 3 non_increasing $#",
+    "$MAXN    2 $MAXA 3 non_increasing $#",
+    "$MAXN    5 $MAXA 3 non_increasing $#",
+    "$MAXN   20 $MAXA 3 non_increasing $#",
+    "$MAXN   50 $MAXA 3 non_increasing $#",
+    "$MAXN  300 $MAXA 3 non_increasing $#",
+    "$MAXN  500 $MAXA 3 non_increasing $#",
+    "$MAXN 1000 $MAXA 3 non_increasing $#",
+]
+
+[subtask.small_limits]
+include = ["sample-0", "sample-1"]
+
+score = 19
+
+MAXN = 10
+MAXA = 20
+
+testcases = [
+    "$MAXN  1     0 0 random $#",
+    "$MAXN  1 $MAXA 3 random $#",
+    "$MAXN  2 $MAXA 1 random $#",
+    "$MAXN  5 $MAXA 1 random $#",
+    "$MAXN 10 $MAXA 1 random $#",
+    "$MAXN  2 $MAXA 0  peaks $#",
+    "$MAXN  2 $MAXA 0  peaks $#",
+]
+
+[subtask.medium_limits]
+include = ["sample-0", "sample-1", "small_limits"]
+
+score = 37
+
+MAXN = 1000
+
+testcases = [
+    "$MAXN    1 $MAXA 5 random $#",
+    "$MAXN    2 $MAXA 3 random $#",
+    "$MAXN    5 $MAXA 3 random $#",
+    "$MAXN   20 $MAXA 3 random $#",
+    "$MAXN   50 $MAXA 3 random $#",
+    "$MAXN  500 $MAXA 3 random $#",
+    "$MAXN 1000 $MAXA 3 random $#",
+    "$MAXN    2 $MAXA 0  peaks $#",
+    "$MAXN  100 $MAXA 0  peaks $#",
+    "$MAXN  300 $MAXA 0  peaks $#",
+]
+
+[subtask.no_limits]
+include = ["*"]
+
+score = 33
+
+testcases = [
+    "$MAXN      1 $MAXA 5 random $#",
+    "$MAXN      2 $MAXA 3 random $#",
+    "$MAXN      5 $MAXA 3 random $#",
+    "$MAXN     20 $MAXA 3 random $#",
+    "$MAXN    200 $MAXA 3 random $#",
+    "$MAXN   1000 $MAXA 3 random $#",
+    "$MAXN  30000 $MAXA 3 random $#",
+    "$MAXN  50000 $MAXA 3 random $#",
+    "$MAXN 100000 $MAXA 3 random $#",
+    "$MAXN      2 $MAXA 0  peaks $#",
+    "$MAXN     50 $MAXA 0  peaks $#",
+    "$MAXN   1000 $MAXA 0  peaks $#",
+    "$MAXN  10000 $MAXA 0  peaks $#",
+    "$MAXN  30000 $MAXA 0  peaks $#",
+]

@@ -1,0 +1,9 @@
+primary_language = "it"
+title = "Passa l'ispezione!"
+
+time_limit = 1.0
+memory_limit = 256
+
+user_io = "std_io"
+score_precision = 0
+feedback_level = "full"

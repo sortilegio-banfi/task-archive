@@ -1,0 +1,99 @@
+MAXN = 300000
+MAXQ = 1000000
+MAXP = 1000000000
+MAXK = 300000
+MAXT = 1000000000
+
+generator = "generator"
+
+samples = { num = 1, pattern = "samples/tolet.input$#.txt" }
+
+[group.sample-0]
+copy = ["samples/tolet.input0.txt"]
+
+[subtask.samples]
+include = ["samples"]
+
+score = 0
+always_show_testcases = true
+
+[subtask.small_limits]
+include = ["sample-0"]
+
+score = 8
+
+MAXN = 75000
+MAXQ = 10
+MAXT = 20
+
+testcases = [
+    {args = "   50 $MAXQ $MAXP         5     5 $MAXK  0 $MAXT  0 $#", repeat = 2}, # kill negative values
+    {args = "$MAXN $MAXQ $MAXP 950000000 50000    10 -3 $MAXT -5 $#", repeat = 2}, # test small K and T
+    {args = "$MAXN $MAXQ $MAXP   2000000    50 $MAXK  0 $MAXT  0 $#", repeat = 5}, # kill kill_first_K and no_ll
+]
+
+[subtask.K_at_most_1]
+include = []
+
+score = 11
+
+MAXQ = 100000
+MAXK = 1
+MAXT = 30000
+
+testcases = [
+    {args = "  500 $MAXQ $MAXP        50    50 $MAXK  5 $MAXT   0 $#", repeat = 2}, # kill negative values
+    {args = "$MAXN $MAXQ $MAXP       100   100 $MAXK 10 $MAXT 200 $#", repeat = 2}, # kill mazzanqlog
+    {args = "$MAXN $MAXQ $MAXP 950000000 50000 $MAXK -1    20  -3 $#", repeat = 1}, # test small K and T
+    {args = "$MAXN $MAXQ $MAXP 950000000 50000 $MAXK 10   100  -3 $#", repeat = 1}, # test small T
+    {args = "$MAXN $MAXQ $MAXP 950000000  5000 $MAXK 10 $MAXT 200 $#", repeat = 2}, # test big T
+    {args = "$MAXN $MAXQ $MAXP 950000000 50000 $MAXK  0 $MAXT   0 $#", repeat = 2}, # kill no_ll
+]
+
+[subtask.small_K]
+include = ["sample-0", "K_at_most_1"]
+
+score = 16
+
+MAXQ = 100000
+MAXK = 10
+MAXT = 30000
+
+testcases = [
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 $MAXK 0 $MAXT 0 $#", repeat = 4}, # good enough
+]
+
+[subtask.small_Q]
+include = ["sample-0", "small_limits"]
+
+score = 29
+
+MAXN = 100000
+MAXQ = 20
+
+testcases = [
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 $MAXK    0 $MAXT    0 $#", repeat = 2}, # random tests may be useful
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 $MAXK   90 $MAXT   90 $#", repeat = 2}, # test big K and T
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 25000 -100 $MAXT -200 $#", repeat = 2}, # may help some TLEs (?)
+]
+
+[subtask.medium_limits]
+include = ["sample-0", "small_limits", "K_at_most_1", "small_K", "small_Q"]
+
+score = 19
+
+MAXQ = 100000
+
+testcases = [
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 $MAXK    0 $MAXT    0 $#", repeat = 2}, # random tests may be useful
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 25000 -100 $MAXT -200 $#", repeat = 2}, # may help some TLEs (?)
+]
+
+[subtask.no_limits]
+include = ["*"]
+
+score = 17
+
+testcases = [
+    {args = "$MAXN $MAXQ $MAXP 950000000 5000 25000 -100 $MAXT -200 $#", repeat = 5}, # kill log_squared
+]

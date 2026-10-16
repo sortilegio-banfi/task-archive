@@ -1,0 +1,9 @@
+primary_language = "it"
+title = "Disastro ambientale"
+
+time_limit = 0.5
+memory_limit = 256
+
+user_io = "std_io"
+score_precision = 0
+feedback_level = "full"
